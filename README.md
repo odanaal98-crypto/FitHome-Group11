@@ -1,4 +1,4 @@
-# FitHome Phase 3 — Firebase bonus
+# FitHome – Final Project (Phases 1–4)
 Open index.html in Chrome for the offline demo. All payments, appointments and orders are simulated. No real addresses or payment details are stored in the database.
 
 ## Activate the real database
