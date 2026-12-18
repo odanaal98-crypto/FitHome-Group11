@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitHome · UX Monitoring Dashboard</title>
+<meta name="description" content="FitHome post-launch usability and adaptive interface monitoring dashboard.">
+<style>
+:root{--teal:#0a5c64;--dark:#073f46;--brand:#0e7c86;--pale:#e0f2f3;--warm:#fdebe4;--ink:#1f2933;--muted:#506171;--line:#d9e4e8;--canvas:#f3f6f8;--white:#fff;--red:#a4252c;--amber:#a35b1d;--green:#176344;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--canvas);font-size:14px}
+*{box-sizing:border-box}body{margin:0}button,a{font:inherit}button{cursor:pointer}a{color:var(--teal)}button:focus-visible,a:focus-visible{outline:3px solid #e29443;outline-offset:3px}header{background:#fff;border-bottom:1px solid var(--line)}.top{max-width:1480px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 26px}.brand{font-size:25px;font-weight:850;letter-spacing:-1.4px;color:var(--teal);white-space:nowrap}.brand small{font-size:11px;font-weight:600;letter-spacing:0;color:var(--muted);display:block;margin-top:1px}.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.switch{display:flex;gap:3px;background:#edf3f5;border:1px solid #d8e4e6;border-radius:10px;padding:3px}.switch button{padding:9px 13px;border:0;border-radius:7px;color:var(--muted);background:transparent;font-weight:650}.switch button[aria-pressed=true]{background:var(--teal);color:white}.back{display:inline-flex;align-items:center;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:11px 14px;font-weight:650;background:white}
+main{max-width:1480px;margin:auto;padding:18px 26px 21px}.heading{display:flex;justify-content:space-between;gap:10px;align-items:flex-end;flex-wrap:wrap;margin-bottom:13px}h1,h2,h3,p{margin:0}h1{font-size:29px;line-height:1.2;letter-spacing:-.6px}h2{font-size:15px;letter-spacing:-.15px}h3{font-size:13px}p{line-height:1.45}.heading p{color:var(--muted);font-size:13px;margin-top:3px}.status{display:flex;align-items:center;gap:7px;border:1px solid #badce0;background:var(--pale);color:var(--teal);padding:8px 11px;border-radius:10px;font-weight:700;font-size:12px}.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#0e7c86}.status.warn{background:#fff4e4;border-color:#edc99e;color:#814813}.status.warn::before{background:#aa6828}.status.live{background:#e5f4ed;border-color:#c3e0ce;color:var(--green)}.status.live::before{background:#218754}
+.notice{border-left:3px solid var(--teal);padding:9px 11px;background:#eaf4f5;color:#284e54;border-radius:5px;margin-bottom:13px;font-size:12px;line-height:1.45}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:13px}.card{background:white;border:1px solid var(--line);border-radius:13px;padding:15px 16px;box-shadow:0 2px 7px #15464a06;min-width:0}.kpi .label{font-size:12px;color:var(--muted);font-weight:750}.kpi .value{font-size:32px;font-weight:820;letter-spacing:-1px;line-height:1.12;color:var(--teal);margin:8px 0 5px;font-variant-numeric:tabular-nums}.kpi p{font-size:12px;color:var(--muted)}.kpi .unit{font-size:17px;font-weight:650;letter-spacing:0;color:var(--muted)}.row-two{display:grid;grid-template-columns:1.12fr 1fr;gap:12px;margin-bottom:12px}.panel-title{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:13px}.panel-title small{color:var(--muted);font-size:11px;line-height:1.2}table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;color:var(--muted);font-weight:650;font-size:11px;padding:0 5px 7px 0}td{padding:10px 5px 10px 0;border-top:1px solid #e7eef0;vertical-align:middle}td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.task-name{font-weight:680}.ratecell{min-width:64px}.mini-track,.track{background:#e8eff1;border-radius:20px;overflow:hidden}.mini-track{width:85px;height:6px;margin-top:5px}.bar{height:100%;background:var(--brand);border-radius:20px}.track{height:7px;margin-top:5px}.drop-group{display:grid;gap:10px}.metric-line{display:flex;justify-content:space-between;align-items:baseline;gap:7px;font-size:12px}.metric-line strong{font-weight:700}.metric-line span{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}.drop-group .bar{background:#bb6d4e}.row-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric-big{font-size:27px;color:var(--teal);font-weight:820;letter-spacing:-.6px;line-height:1.1;margin:9px 0 5px;font-variant-numeric:tabular-nums}.micro{font-size:11.5px;color:var(--muted)}.list{display:grid;gap:7px;margin-top:13px}.list .metric-line{padding-bottom:5px;border-bottom:1px solid #edf1f2}.list .metric-line:last-child{border:0}.segments{display:flex;height:9px;background:#edf1f2;border-radius:12px;overflow:hidden;margin:13px 0 12px}.seg{height:100%;min-width:0}.positive{background:#18805d}.neutral{background:#e0aa52}.negative{background:#b34d41}.dot{width:8px;height:8px;display:inline-block;border-radius:50%;margin-right:5px}.empty{text-align:left;color:var(--muted);font-size:12px;background:#f3f6f8;padding:12px;border-radius:7px}.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:11px 2px 2px;color:var(--muted);font-size:11px;line-height:1.5}.foot strong{color:var(--teal)}.source-row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.source-row span{white-space:nowrap}.sep{color:#a5b4b9}.refresh{background:none;border:1px solid #d0dee0;color:var(--teal);font-size:12px;padding:7px 12px;border-radius:8px;font-weight:650}.method{border-top:1px solid var(--line);margin-top:9px;padding-top:9px}.method summary{cursor:pointer;font-weight:700;color:var(--teal);font-size:12px}.method ul{font-size:12px;color:var(--muted);line-height:1.55;padding-inline-start:20px;margin:8px 0}
+@media(min-width:1200px){main{padding-top:22px}.row-four .card{min-height:169px}.row-two .card{min-height:218px}}
+@media(max-width:1050px){.row-four{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.top,main{padding-inline:13px}.top{flex-wrap:wrap}.row-two{grid-template-columns:1fr}.kpi .value{font-size:27px}.card{padding:12px}.mini-track{width:55px}.row-four{gap:9px}.kpis{gap:9px}.switch button{padding:8px;font-size:12px}h1{font-size:23px}.actions{gap:7px}}
+@media(max-width:390px){.row-four{grid-template-columns:1fr}th,td{font-size:11px}.task-name{font-size:11px}.notice{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">FitHome<small>UX research · Group 11</small></div><div class="actions"><div class="switch" aria-label="Data source"><button id="sampleBtn" aria-pressed="true">Sample data</button><button id="liveBtn" aria-pressed="false">Live test data</button></div><a class="back" href="index.html">Back to FitHome</a></div></div></header>
+<main>
+<div class="heading"><div><h1>Post-launch monitoring</h1><p>Usability, friction and adaptive interface activity</p></div><div id="sourceStatus" class="status">Sample data · illustrative</div></div>
+<p class="notice" id="sourceNotice" role="status">Illustrative mock data for dashboard design — not usage collected from FitHome.</p>
+<div class="kpis" id="kpis"></div>
+<div class="row-two">
+ <section class="card"><div class="panel-title"><div><h2>Core task performance</h2><small>Resolved attempts · completed task duration</small></div></div><div id="tasks"></div></section>
+ <section class="card"><div class="panel-title"><div><h2>Highest drop-off screens</h2><small>Explicit exits / tracked attempts visiting the screen</small></div></div><div id="dropoffs" class="drop-group"></div></section>
+</div>
+<div class="row-four" aria-label="Interaction and AI metrics">
+ <section class="card" id="errors"></section>
+ <section class="card" id="hesitations"></section>
+ <section class="card" id="sentiment"></section>
+ <section class="card" id="adaptations"></section>
+</div>
+<div class="foot"><div class="source-row"><strong id="sourceFoot">Sample data</strong><span class="sep">·</span><span id="historyFoot"></span><span class="sep">·</span><span id="eventFoot"></span></div><button id="reconnect" class="refresh" hidden>Reconnect</button></div>
+<details class="method"><summary>Metric definitions and data limits</summary><ul>
+<li>Task completion rate = completed / resolved attempts. Unresolved attempts are not counted as failures; duration is averaged only for completed tracked attempts.</li>
+<li>Drop-off = explicit navigation away from a task divided by distinct tracked attempts visiting that screen. Closing a tab is not detected. Core success = completed demo workout, confirmed demo booking or confirmed demo order.</li>
+<li>Live data covers the current anonymous browser's Firestore document, latest 50 retained log events only. Existing saved histories are shown separately; older records do not imply tracked task attempts. Errors and hesitation use retained friction events.</li>
+<li>Repeated errors count occurrences beyond the first for the same screen and error type within the retained log. The dwell alert threshold is normally 20 seconds. Automatic simplified-screen and high-contrast events count as adaptive activations; manual toggles are excluded.</li>
+<li>SUS is the average of up to 10 latest submitted SUS scores. Feedback sentiment is the participant's voluntary positive, neutral or negative selection; no NLP inference. No response means an unavailable metric, not a fabricated zero score.</li>
+<li>Sample mode shows fictional aggregate numbers. Live mode never mixes them with real data. This is an owner-scoped test dashboard, not a production-wide analytics service.</li>
+</ul></details>
+</main>
+<script src="metrics.js"></script>
+<script>
+"use strict";
+const config = {"apiKey": "AIzaSyCQxWBUIAhtr-02qnqoD-2rzS6_EfFqEJA", "authDomain": "fithome-49f49.firebaseapp.com", "projectId": "fithome-49f49", "storageBucket": "fithome-49f49.firebasestorage.app", "messagingSenderId": "177564357822", "appId": "1:177564357822:web:c1330526d50cc0c9c87aef"};
+const storageKey="fithome_v3_records", $=id=>document.getElementById(id), M=FitHomeMetrics;
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const formatPercent=v=>v==null?"—":v+"%";
+const fmtTime=v=>v==null?"—":Math.round(v)+" s";
+const fmtScore=v=>v==null?"—":Number(v.toFixed(1)).toString();
+const list=(a,empty)=>a.length?'<div class="list">'+a.map(x=>'<div class="metric-line"><strong>'+esc(x.name)+'</strong><span>'+x.count+'</span></div>').join("")+'</div>':'<p class="empty" style="margin-top:12px">'+esc(empty)+'</p>';
+const bar=(v,cls="")=>'<div class="track"><div class="bar '+cls+'" style="width:'+Math.max(0,Math.min(100,Number(v)||0))+'%"></div></div>';
+let mode="sample",source="sample",remoteData=null,unsub=null,authUnsub=null,connecting=false,generation=0,liveNote="";
+function render(data,kind,notice){
+ source=kind;
+ const sample=kind==="sample",server=kind==="server";
+ $("sampleBtn").setAttribute("aria-pressed",mode==="sample");$("liveBtn").setAttribute("aria-pressed",mode==="live");
+ $("sourceStatus").textContent=sample?"Sample data · illustrative":server?"Firestore live · own test record":kind==="cached"?"Firestore cache · not live":"Local preview · not live";
+ $("sourceStatus").className="status "+(server?"live":sample?"":"warn");$("sourceNotice").textContent=notice;
+ $("reconnect").hidden=sample||server;
+ const parts=[
+ ["Task completion rate",formatPercent(data.completionPct),data.resolved?data.completed+" of "+data.resolved+" resolved attempts":"No resolved attempts yet"],
+ ["Average time-on-task",fmtTime(data.average),data.timeN?"Across "+data.timeN+" completed tasks":"No timed completions yet"],
+ ["Rolling SUS score",fmtScore(data.sus)+(data.sus!=null?'<span class="unit"> / 100</span>':""),data.susN?"Latest "+data.susN+" submitted score"+(data.susN===1?"":"s"):"No SUS responses yet"],
+ ["Explicit drop-offs",String(data.exits),data.unresolved?data.unresolved+" starts without a recorded ending":"No tab-closure detection"]
+ ];
+ $("kpis").innerHTML=parts.map(([label,value,sub])=>'<article class="card kpi"><div class="label">'+label+'</div><div class="value">'+value+'</div><p>'+esc(sub)+'</p></article>').join("");
+ $("tasks").innerHTML='<table><thead><tr><th>Task</th><th class="n">Done / resolved</th><th class="n">Completion</th><th class="n">Avg. time</th></tr></thead><tbody>'+data.tasks.map(t=>'<tr><td class="task-name">'+esc(t.name)+'</td><td class="n">'+t.completed+' / '+t.resolved+'</td><td class="n ratecell">'+formatPercent(t.rate)+'<div class="mini-track" aria-hidden="true"><div class="bar" style="width:'+(t.rate??0)+'%"></div></div></td><td class="n">'+fmtTime(t.average)+'</td></tr>').join("")+'</tbody></table>';
+ $("dropoffs").innerHTML=data.dropoffs.length?data.dropoffs.map(d=>'<div><div class="metric-line"><strong>'+esc(d.name)+'</strong><span>'+d.count+'/'+d.visits+' · '+formatPercent(d.rate)+'</span></div>'+bar(d.rate)+'</div>').join(""):'<p class="empty">No explicit task exits recorded in this window.</p>';
+ $("errors").innerHTML='<h2>Form errors</h2><div class="metric-big">'+data.errors+'</div><p class="micro">'+data.repeated+' repeated occurrences</p>'+list(data.errorBy,"No recorded form errors");
+ $("hesitations").innerHTML='<h2>Hesitation alerts</h2><div class="metric-big">'+data.hesitations+'</div><p class="micro">Idle threshold · normally 20 s</p>'+list(data.hesitateBy,"No recorded hesitation alerts");
+ const sentTotal=data.sentimentN,positive=data.sentiment.find(s=>s.name==="positive")?.count||0;
+ $("sentiment").innerHTML='<h2>User feedback sentiment</h2><div class="metric-big">'+(sentTotal?formatPercent(M.pct(positive,sentTotal)):"—")+'</div><p class="micro">'+(sentTotal?sentTotal+" voluntary ratings · positive":"No ratings submitted")+'</p><div class="segments" aria-label="Sentiment proportions">'+data.sentiment.map(s=>'<div class="seg '+s.name+'" style="width:'+(sentTotal?s.count/sentTotal*100:0)+'%"></div>').join("")+'</div><div class="list">'+data.sentiment.map(s=>'<div class="metric-line"><strong><span class="dot '+s.name+'"></span>'+s.name.charAt(0).toUpperCase()+s.name.slice(1)+'</strong><span>'+s.count+'</span></div>').join("")+'</div>';
+ $("adaptations").innerHTML='<h2>Adaptive UI triggers</h2><div class="metric-big">'+data.adaptations+'</div><p class="micro">Automatic activations</p><div class="list"><div class="metric-line"><strong>Simplified view</strong><span>'+data.simplified+'</span></div><div class="metric-line"><strong>High contrast</strong><span>'+data.contrast+'</span></div></div>';
+ $("sourceFoot").textContent=sample?"Sample · fictional aggregate":server?"Live · current test browser":kind==="cached"?"Cached Firestore · current browser":"Local · current test browser";
+ $("historyFoot").textContent="Saved histories: "+data.history.workouts+" workouts · "+data.history.bookings+" bookings · "+data.history.orders+" orders";
+ $("eventFoot").textContent=sample?"Illustrative values only":data.eventCount+" / 50 retained events";
+}
+function localRecords(){try{return JSON.parse(localStorage.getItem(storageKey)||"{}")||{};}catch(_){return {};}}
+function showLocal(msg){liveNote=msg;render(M.calculate(localRecords()),"local",msg);}
+function stop(){generation++;if(unsub)unsub();if(authUnsub)authUnsub();unsub=null;authUnsub=null;remoteData=null;connecting=false;}
+function showSample(){mode="sample";stop();render(M.sample(),"sample","Illustrative mock data for dashboard design — not usage collected from FitHome.");}
+async function showLive(){
+ stop();mode="live";const run=generation;connecting=true;showLocal("Connecting to your anonymous FitHome test record. Local values are not proof of a live connection.");
+ try{
+ const base="https://www.gstatic.com/firebasejs/13.4.0/";
+ const [a,b,c]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);
+ if(run!==generation||mode!=="live")return;
+ const app=a.getApps().length?a.getApp():a.initializeApp(config),auth=b.getAuth(app),db=c.getFirestore(app);
+ await auth.authStateReady();if(run!==generation||mode!=="live")return;
+ authUnsub=b.onAuthStateChanged(auth,user=>{
+  if(run!==generation||mode!=="live")return;
+  if(unsub)unsub();unsub=null;remoteData=null;
+  if(!user){showLocal("Open the FitHome app in the same browser first and wait for Firestore connected — saved. Then return here or reconnect.");return;}
+  const ref=c.doc(db,"users",user.uid,"data","fithome");
+  unsub=c.onSnapshot(ref,{includeMetadataChanges:true},snap=>{
+   if(run!==generation||mode!=="live")return;
+   remoteData=snap.exists()?snap.data():{};
+   const cached=snap.metadata.fromCache||snap.metadata.hasPendingWrites;
+   render(M.calculate(remoteData),cached?"cached":"server",cached?"Showing a cached or pending Firestore snapshot; waiting for confirmed server data.":"Connected to your current anonymous test document. Metrics update automatically when Firestore receives changes.");
+  },()=>{if(run===generation&&mode==="live")showLocal("Unable to read Firestore. Check the same-browser sign-in, network and existing rules. Showing local values only.");});
+ });
+ }catch(e){if(run===generation&&mode==="live")showLocal("Firebase unavailable. Showing local test data only. Open the deployed HTTPS app and reconnect.");}
+ finally{if(run===generation)connecting=false;}
+}
+$("sampleBtn").addEventListener("click",showSample);$("liveBtn").addEventListener("click",showLive);$("reconnect").addEventListener("click",showLive);
+window.addEventListener("storage",e=>{if(e.key===storageKey&&mode==="live"&&source==="local")showLocal(liveNote);});
+showSample();
+</script>
+</body></html>

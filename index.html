@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitHome | Adaptive Home Fitness</title>
+<meta name="description" content="FitHome offers guided home workouts, demo nutrition consultations and fitness shopping, with Arabic and English interfaces.">
+<style>
+:root{--teal:#0a5c64;--brand:#0e7c86;--pale:#e0f2f3;--warm:#fdebe4;--ink:#1f2933;--muted:#4b5563;--line:#737d89;--canvas:#f3f5f8;--white:#fff;--error:#a4252c;--success:#176344}
+*{box-sizing:border-box}body{margin:0;background:#e8eff1;color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2f6fde;outline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:28px;line-height:1.28}h2{font-size:20px;line-height:1.35}h3{font-size:18px;line-height:1.35}
+.app{max-width:460px;margin:0 auto;min-height:100svh;display:flex;flex-direction:column;background:var(--canvas);box-shadow:0 0 55px #21464b19}.top{display:flex;align-items:center;gap:10px;background:white;padding:12px 20px;border-bottom:1px solid #d5dae1;min-height:76px}.top h1{font-size:21px}.brand{font-size:26px!important;letter-spacing:-.05em;color:var(--teal)}.back{display:inline-grid;place-items:center;min-width:48px;min-height:48px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:white;font-size:25px}
+main{flex:1;padding:24px 20px;display:grid;align-content:start;gap:16px}main:focus{outline:none}.hero{background:var(--pale);border-radius:18px;padding:24px;display:grid;gap:10px}.welcome{margin-top:9vh}.warm{background:var(--warm)}.stack{display:grid;gap:12px}.compact{display:grid;gap:7px}.row{display:flex;flex-wrap:wrap;gap:8px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}.muted{color:var(--muted)}.small{font-size:14px}.card{display:grid;gap:5px;padding:15px 16px;background:white;border:1px solid #d5dae1;border-radius:13px;box-shadow:0 2px 4px #1f29330a}.card strong{font-size:18px}.card small{font-size:16px;color:var(--muted)}button.card{width:100%;text-align:left;color:inherit}.action,.chip{min-height:48px;border-radius:12px;border:1px solid transparent;padding:10px 15px;font-weight:650}.action{width:100%;min-height:52px}.primary{background:var(--teal);color:white}.primary:hover{background:#07494f}.primary:active{background:#053a40}.secondary,.chip{background:white;color:var(--ink);border-color:var(--line)}.secondary:hover,.chip:hover,.card:hover:is(button){background:#f0f8f8}.secondary:active,.chip:active{background:var(--pale)}.chip{border-radius:999px;font-size:14px;padding-inline:12px}.chip[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}.chip[aria-pressed=true]::before{content:'✓ ';font-weight:800}
+nav{display:grid;grid-template-columns:repeat(5,1fr);position:sticky;bottom:0;background:white;padding:6px 5px max(6px,env(safe-area-inset-bottom));border-top:1px solid #d5dae1;gap:1px}nav button{min-height:54px;min-width:0;border:0;background:white;border-radius:8px;font-size:14px;color:var(--muted);padding:3px 0;display:grid;justify-items:center;align-content:center;line-height:1.25;gap:2px}nav button[aria-current=page]{background:var(--pale);color:var(--teal);font-weight:750}nav svg{height:18px;width:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}.notice{padding:12px 14px;border-radius:10px;background:var(--pale);color:var(--teal);font-weight:620}.notice.error{background:#fce7e8;color:var(--error);border-left:4px solid var(--error)}.notice.ok{background:#e6f4eb;color:var(--success)}.demo{background:var(--warm);border-radius:9px;padding:8px 12px;color:#633622;font-size:14px}.mark{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#e6f4eb;color:var(--success);font-size:28px;font-weight:750}
+label{display:grid;gap:4px;font-weight:600}select,input{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--line);padding:9px 12px;color:var(--ink);background:white}input[aria-invalid=true]{border:2px solid var(--error)}input::placeholder{color:var(--muted);opacity:1}.section{display:grid;gap:7px}.steps{font-size:14px;font-weight:650;color:var(--teal)}[hidden]{display:none!important}
+@media(min-width:600px){.app{margin:28px auto;min-height:844px;border-radius:22px;overflow:clip}.app .welcome{margin-top:80px}}@media(max-width:350px){main{padding-inline:14px}nav button{font-size:12px}.chip{padding-inline:9px}}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.toggle{margin-inline-start:auto;min-height:48px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:white;color:var(--ink);font-size:14px;font-weight:650}
+.toggle[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+.adapt{display:grid;gap:10px;background:#fff7e0;border:2px solid #c98a00;border-radius:12px;padding:12px 14px;color:#4a3300}
+.highlight{outline:3px solid #c98a00;outline-offset:4px;border-radius:12px;padding:2px}
+body.hc{--teal:#000;--brand:#000;--pale:#fff;--warm:#fff;--ink:#000;--muted:#000;--line:#000;--canvas:#fff;--error:#8a0000;--success:#004d26;background:#fff;font-size:18px}
+body.hc .card,body.hc .top,body.hc nav,body.hc .hero{border:2px solid #000}
+body.hc .primary,body.hc .toggle[aria-pressed=true],body.hc .chip[aria-pressed=true],body.hc nav button[aria-current=page]{background:#000;color:#ffe600;border-color:#000}
+body.hc .chip{font-size:16px}
+body.hc .notice,body.hc .demo,body.hc .adapt{background:#fff;color:#000;border:2px solid #000}
+body.hc .notice.error{border-left:8px solid #8a0000;color:#8a0000}
+body.hc .highlight{outline-color:#000}
+body.hc button:focus-visible,body.hc input:focus-visible,body.hc select:focus-visible{outline:3px solid #000;box-shadow:0 0 0 7px #ffe600}
+
+/* Phase 4: bilingual header, accessible results, safe demo checkout */
+.top{flex-wrap:wrap;gap:8px;padding:10px 16px}
+.top h1{flex:1;min-width:0;overflow-wrap:anywhere}
+.header-actions{display:flex;align-items:center;gap:6px;margin-inline-start:auto}
+.header-actions .toggle{margin-inline-start:0;white-space:nowrap}
+.lang-toggle{min-height:48px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font-weight:700;background:white;color:var(--teal)}
+.results-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.results-bar p{font-weight:600;color:var(--muted)}
+.results-bar .action{width:auto;min-height:44px;padding:8px 12px}
+.demo-intro{border:1px solid #b66b44;display:grid;gap:5px;padding:14px 16px;border-radius:12px;background:var(--warm);color:#633622}
+.demo-intro strong{font-size:16px}
+.sample-help{font-size:14px;color:var(--muted)}
+[dir=rtl] body{font-family:Tahoma,Arial,system-ui,sans-serif}
+[dir=rtl] button.card{text-align:right}
+[dir=rtl] .back span{transform:scaleX(-1)}
+[dir=rtl] .brand{letter-spacing:0}
+.notice.error{border-left:0;border-inline-start:4px solid var(--error)}
+body.hc .demo-intro,body.hc .lang-toggle{background:#fff;color:#000;border:2px solid #000}
+body.hc .notice.error{border-left:0;border-inline-start:8px solid #8a0000}
+@media(max-width:360px){.top h1{font-size:18px}.header-actions .toggle,.lang-toggle{font-size:13px;padding-inline:7px}.top{padding-inline:10px}.back{min-width:44px}}
+/* Phase 4 Task 2: optional testing controls, kept separate from normal fitness tasks. */
+.monitor-panel{background:#fff;border:1px solid #c9d9db;border-radius:14px;padding:14px;display:grid;gap:9px}
+.monitor-panel p{font-size:14px;color:var(--muted)}.monitor-link{display:block;text-align:center;text-decoration:none;line-height:30px}
+.feedback-scale{font-size:14px;color:var(--muted)}.sus-item{display:grid;gap:7px;padding:12px;border:1px solid #d5dae1;border-radius:10px;background:white}
+.sus-item select{max-width:100%}.monitor-panel .action{max-width:100%}
+body.hc .monitor-panel,body.hc .sus-item{border:2px solid #000}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top" id="top"></header>
+<main id="screen" tabindex="-1"></main>
+<nav id="nav" aria-label="Main navigation" hidden></nav>
+<div id="live" class="sr" role="status" aria-live="polite"></div>
+</div>
+<script>
+"use strict";
+const workouts = [
+ {name:"Full Body Starter", minutes:20, level:"Beginner", category:"Full body", equipment:"No equipment", exercise:"March in place", cue:"March slowly in place. Swing your arms gently and keep your posture upright.", reps:"30 seconds at a comfortable pace"},
+ {name:"Gentle Cardio", minutes:15, level:"Beginner", category:"Cardio", equipment:"No equipment", exercise:"Side steps", cue:"Step to one side, bring your feet together, then repeat in the opposite direction.", reps:"30 seconds at a comfortable pace"},
+ {name:"Core Basics", minutes:25, level:"Beginner", category:"Strength", equipment:"Exercise mat", exercise:"Dead bug", cue:"Lie on your back with your knees bent. Move one arm and the opposite leg slowly, then switch sides.", reps:"6 repetitions per side"},
+ {name:"Cardio Intervals", minutes:25, level:"Intermediate", category:"Cardio", equipment:"No equipment", exercise:"Low-impact step jacks", cue:"Step one foot out as you raise your arms, then alternate sides at a steady pace.", reps:"30 seconds, then rest"},
+ {name:"Strength Circuit", minutes:35, level:"Advanced", category:"Strength", equipment:"Dumbbells", exercise:"Goblet squat", cue:"Hold a weight close to your chest. Lower with control and rise through your heels.", reps:"8 repetitions at a controlled pace"}
+];
+const specialists = [
+ {name:"Dr. Layla Alharbi", focus:"Clinical nutrition", years:10, rating:"4.9", price:150, bio:"MSc Clinical Nutrition · Licensed dietitian"},
+ {name:"Reem Alzahrani", focus:"Sports nutrition", years:7, rating:"4.7", price:120, bio:"Sports nutrition specialist"},
+ {name:"Maha Alsulami", focus:"Weight management", years:5, rating:"4.6", price:100, bio:"Weight management specialist"}
+];
+const products = [
+ {name:"Adjustable Dumbbells", category:"Weights", price:189, desc:"Adjustable weights with anti-slip handles for home strength workouts."},
+ {name:"Non-slip Exercise Mat", category:"Mats", price:79, desc:"Textured exercise mat for stretching and floor workouts."},
+ {name:"Training Set", category:"Clothes", price:129, desc:"A lightweight two-piece set for home workouts."}
+];
+const dateOptions = Array.from({length:3},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i+1);return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})});
+const times = [["4:00 PM","5:00 PM","6:30 PM"],["10:00 AM","2:30 PM"],["5:30 PM","7:00 PM"]];
+const levels = ["Beginner","Intermediate","Advanced"];
+const methods = ["Mada","Apple Pay","Credit card"];
+const screens = document.getElementById("screen"), topBar = document.getElementById("top"), nav = document.getElementById("nav"), live = document.getElementById("live");
+const state = {page:"welcome", level:"All levels", category:"All categories", fit:"Beginner", duration:20, workout:0, from:"workouts", specialist:0, date:-1, time:-1, bookingError:false, payment:"Mada", product:0, store:"All", address:"", checkoutError:false, completed:0, finished:"",errors:0,frictions:0,hc:false,hcManualOff:false,simple:{},pageErrors:{},log:[]};
+const names = {welcome:"FitHome",home:"FitHome",workouts:"Workouts",recommend:"Find a workout",workout:"Workout details",session:"Workout in progress",progress:"My progress",consult:"Nutrition consultations",profile:"Specialist profile",booking:"Book appointment",payment:"Payment",booked:"Booking confirmed",store:"Fitness store",product:"Product details",cart:"Cart & checkout",ordered:"Order confirmed",log:"Friction log",feedback:"Test feedback"};
+const parent = {recommend:"workouts",workout:()=>state.from,session:"workout",profile:"consult",booking:"profile",payment:"booking",product:"store",cart:"product",log:"progress",feedback:"progress"};
+const paths = {home:"M2 10 9 3l7 7v6h-5v-4H7v4H2z",workouts:"M2 6v6m3-8v10m8-10v10m3-8v6M5 9h8",consult:"M3 4h12v9H8l-4 3v-3H3z",store:"M3 6h12l1 10H2zM6 7V5a3 3 0 0 1 6 0v2",progress:"M3 15h13M5 12V8m4 4V4m4 8V6"};
+const navItems=[["home","Home"],["workouts","Workouts"],["consult","Consult"],["store","Store"],["progress","Progress"]];
+const sectionFor={workout:"workouts",recommend:"workouts",profile:"consult",product:"store",log:"progress",feedback:"progress"};
+const navPages = new Set(["home","workouts","recommend","workout","progress","consult","profile","store","product","log","feedback"]);
+
+const l10nKey="fithome_language";
+let lang="en";
+try{if(localStorage.getItem(l10nKey)==="ar")lang="ar"}catch(_){}
+const ar={
+"Home fitness, on your terms":"لياقتك في المنزل، بطريقتك",
+"Work out at home, book a nutrition consultation, or shop for fitness essentials.":"تمرّني في المنزل، واحجزي استشارة تغذية، أو تسوّقي مستلزمات اللياقة.",
+"Get Started":"ابدئي الآن","Welcome to FitHome":"مرحبًا بكِ في FitHome","What would you like to do today?":"ماذا تودّين أن تفعلي اليوم؟",
+"Follow a workout":"اتبعي برنامجًا رياضيًا","Choose a home workout at your level.":"اختاري تمرينًا منزليًا يناسب مستواكِ.",
+"Book a nutrition consultation":"احجزي استشارة تغذية","Compare specialists and available times.":"قارني بين الأخصائيات والمواعيد المتاحة.",
+"Fitness store":"متجر اللياقة","Shop weights, exercise mats and training clothes.":"تسوّقي الأوزان والحصائر والملابس الرياضية.",
+"Track your progress":"تابعي تقدمكِ","See the workouts you complete in this demo.":"شاهدي التمارين التي أنهيتِها في النسخة التجريبية.",
+"Home":"الرئيسية","Workouts":"التمارين","Consult":"استشارة","Store":"المتجر","Progress":"التقدم","Contrast":"التباين","Back":"رجوع","Main navigation":"التنقل الرئيسي","Adaptive help":"مساعدة تكيفية",
+"Find a workout":"اختيار تمرين","Workout details":"تفاصيل التمرين","Workout in progress":"التمرين الحالي","My progress":"تقدمي","Nutrition consultations":"استشارات التغذية","Specialist profile":"ملف الأخصائية","Book appointment":"حجز موعد","Payment":"الدفع","Booking confirmed":"تم تأكيد الحجز","Product details":"تفاصيل المنتج","Cart & checkout":"السلة وإتمام الطلب","Order confirmed":"تم تأكيد الطلب","Friction log":"سجل صعوبات الاستخدام",
+"Find a workout for today":"اختاري تمرين اليوم","Get a suggestion based on your level and time.":"احصلي على اقتراح حسب مستواكِ والوقت المتاح.","Find my workout":"اقترحي لي تمرينًا",
+"Your fitness level":"مستوى لياقتكِ","Fitness level":"مستوى اللياقة","Category":"الفئة","Available programs":"البرامج المتاحة","Showing all programs":"عرض جميع البرامج","Clear filters":"إعادة ضبط الفلاتر","All levels":"كل المستويات","Beginner":"مبتدئة","Intermediate":"متوسطة","Advanced":"متقدمة","All categories":"كل الفئات","Full body":"كامل الجسم","Cardio":"كارديو","Strength":"قوة","No programs match both filters. Try another category or level.":"لا توجد برامج تطابق الفلاتر. غيّري المستوى أو الفئة، أو أعيدي ضبط الفلاتر.",
+"Full Body Starter":"تمارين الجسم للمبتدئات","Gentle Cardio":"كارديو خفيف","Core Basics":"أساسيات عضلات البطن","Cardio Intervals":"كارديو متقطع","Strength Circuit":"تمارين القوة","No equipment":"بدون معدات","Exercise mat":"حصيرة تمارين","Dumbbells":"أوزان يدوية","March in place":"المشي في المكان","Side steps":"خطوات جانبية","Dead bug":"تمرين الحشرة الميتة","Low-impact step jacks":"خطوات جاك منخفضة التأثير","Goblet squat":"سكوات بوزن أمام الصدر",
+"March slowly in place. Swing your arms gently and keep your posture upright.":"امشي ببطء في مكانكِ، وحرّكي ذراعيكِ بلطف وحافظي على استقامة جسمكِ.",
+"Step to one side, bring your feet together, then repeat in the opposite direction.":"اخطي إلى الجانب، وقرّبي قدميكِ ثم كرري في الاتجاه الآخر.",
+"Lie on your back with your knees bent. Move one arm and the opposite leg slowly, then switch sides.":"استلقي على ظهركِ مع ثني الركبتين. حرّكي ذراعًا والساق المقابلة ببطء ثم بدّلي الجانبين.",
+"Step one foot out as you raise your arms, then alternate sides at a steady pace.":"اخطي بقدم واحدة إلى الخارج أثناء رفع ذراعيكِ، ثم بدّلي الجانبين بإيقاع ثابت.",
+"Hold a weight close to your chest. Lower with control and rise through your heels.":"أمسكي الوزن قرب صدركِ، وانخفضي بتحكم ثم ارتفعي بالضغط على الكعبين.",
+"30 seconds at a comfortable pace":"30 ثانية بإيقاع مريح","6 repetitions per side":"6 تكرارات لكل جانب","30 seconds, then rest":"30 ثانية ثم راحة","8 repetitions at a controlled pace":"8 تكرارات بإيقاع متحكم فيه",
+"We simplified this screen to help.":"بسّطنا الشاشة لتسهيل الاختيار.","After a period of inactivity, a shortened view is available.":"بعد فترة دون تفاعل، أصبح العرض المختصر متاحًا.","Showing only the top 2 programs so choosing is easier.":"نعرض برنامجين فقط لتسهيل الاختيار.","Show full view":"عرض جميع الخيارات",
+"Here is a quick suggestion to get you started.":"إليكِ اقتراحًا سريعًا للبدء.","Showing the most experienced specialist first.":"نعرض الأخصائية الأكثر خبرة أولًا.","Use the quick pick to choose a date and time in one tap.":"استخدمي الاختيار السريع لتحديد موعد بنقرة واحدة.","Showing your default payment method only.":"نعرض طريقة الدفع الافتراضية فقط.","Filters are hidden so you can browse products directly.":"تم إخفاء الفلاتر لتصفح المنتجات مباشرة.","Only the delivery address is needed. Use the sample address to continue.":"استخدمي العنوان التجريبي للمتابعة.",
+"Not sure? Start here":"غير متأكدة؟ ابدئي هنا","Choose your level and how much time you have.":"اختاري مستواكِ والوقت المتاح لديكِ.","Time available":"الوقت المتاح","Your suggestion":"اقتراح لكِ","Browse workouts":"تصفحي التمارين","Duration":"المدة","Equipment":"المعدات","First exercise":"التمرين الأول","Start Workout":"ابدئي التمرين","How to do it":"طريقة التنفيذ","Repetitions":"التكرارات","Complete sample workout":"إنهاء التمرين التجريبي","Exit workout":"الخروج من التمرين",
+"Workouts completed":"التمارين المكتملة","View friction log":"عرض سجل صعوبات الاستخدام","Workout history":"سجل التمارين","Booking history":"سجل الحجوزات","Order history":"سجل الطلبات","No records yet.":"لا توجد سجلات حتى الآن.","Database status":"حالة قاعدة البيانات","Sync database":"مزامنة البيانات","Sample workout completed":"تم إكمال التمرين التجريبي","Completed":"مكتمل",
+"Compare price, experience and reviews before booking.":"قارني السعر والخبرة والتقييمات قبل الحجز.","Dr. Layla Alharbi":"د. ليلى الحربي","Reem Alzahrani":"ريم الزهراني","Maha Alsulami":"مها السلمي","Clinical nutrition":"التغذية العلاجية","Sports nutrition":"التغذية الرياضية","Weight management":"إدارة الوزن","MSc Clinical Nutrition":"ماجستير تغذية علاجية","Licensed dietitian":"أخصائية تغذية مرخّصة","Sports nutrition specialist":"أخصائية تغذية رياضية","Weight management specialist":"أخصائية إدارة الوزن","Experience and qualifications":"الخبرة والمؤهلات","Session price":"سعر الجلسة","Rating":"التقييم","Check Available Appointments":"عرض المواعيد المتاحة","Quick pick":"اختيار سريع","Select a date":"اختاري التاريخ","Select a time":"اختاري الوقت","Choose a date to see available times.":"اختاري تاريخًا لعرض الأوقات المتاحة.","Select a date and time to continue.":"اختاري التاريخ والوقت للمتابعة.","Select an available time to continue.":"اختاري وقتًا متاحًا للمتابعة.","Demo booking · No personal details needed.":"حجز تجريبي، لا حاجة لبيانات شخصية.","Continue to Payment":"المتابعة للدفع","Step 1 of 2 · Appointment":"الخطوة 1 من 2: الموعد","Step 2 of 2 · Review and pay":"الخطوة 2 من 2: المراجعة والدفع","Appointment":"الموعد","Total":"الإجمالي","Payment method":"طريقة الدفع","More payment methods":"طرق دفع أخرى","Simulated payment · No card details or charges.":"دفع تجريبي، لا تُطلب بيانات البطاقة ولا تُخصم مبالغ.","Confirm demo payment":"تأكيد الدفع التجريبي","Your appointment":"موعدكِ","Back to Home":"العودة للرئيسية","Book another consultation":"حجز استشارة أخرى",
+"All":"الكل","Weights":"الأوزان","Mats":"الحصائر","Clothes":"الملابس","Fitness products":"منتجات اللياقة","Adjustable Dumbbells":"أوزان قابلة للتعديل","Non-slip Exercise Mat":"حصيرة تمارين مانعة للانزلاق","Training Set":"طقم رياضي","Price":"السعر","Product information":"معلومات المنتج","Adjustable weights with anti-slip handles for home strength workouts.":"أوزان قابلة للتعديل بمقابض مانعة للانزلاق لتمارين القوة المنزلية.","Textured exercise mat for stretching and floor workouts.":"حصيرة بسطح محبب لتمارين الإطالة والتمارين الأرضية.","A lightweight two-piece set for home workouts.":"طقم خفيف من قطعتين للتمارين المنزلية.","Add to Cart":"إضافة للسلة","Added to cart":"تمت الإضافة للسلة",
+"Demo checkout":"إتمام طلب تجريبي","No real payment or delivery. Use example details only.":"لا يوجد دفع أو توصيل حقيقي. استخدمي بيانات تجريبية فقط.","Use a sample address":"استخدمي عنوانًا تجريبيًا","Sample address":"عنوان تجريبي","Or enter a fictional address":"أو أدخلي عنوانًا افتراضيًا","Example only: city, district, street":"مثال فقط: المدينة، الحي، الشارع","Enter a fictional address or use the sample address to continue.":"أدخلي عنوانًا افتراضيًا أو استخدمي العنوان التجريبي للمتابعة.","Demo payment method":"طريقة الدفع التجريبية","Free delivery":"توصيل مجاني","Place Demo Order":"تأكيد الطلب التجريبي","Demo order placed":"تم تقديم الطلب التجريبي","Order summary":"ملخص الطلب","Continue shopping":"متابعة التسوق","Mada":"مدى","Apple Pay":"Apple Pay","Credit card":"بطاقة ائتمان","Demo":"تجريبي","Qty 1":"الكمية 1",
+"Input errors (this session)":"أخطاء الإدخال (هذه الجلسة)","High-contrast mode":"وضع التباين العالي","On":"مفعّل","Off":"غير مفعّل","No friction events yet. Try leaving a screen idle or submitting an empty form.":"لا توجد أحداث صعوبة حتى الآن. تظهر عند التردد أو حدوث خطأ في الإدخال.","Clear log":"مسح السجل","Error":"خطأ","Hesitation":"تردد","Adaptation":"تكيّف","No date selected":"لم يتم اختيار تاريخ","No time selected":"لم يتم اختيار وقت","Delivery address missing or too short":"العنوان مفقود أو قصير جدًا","Quick pick used":"تم استخدام الاختيار السريع","User restored the full view":"تمت استعادة العرض الكامل","High-contrast mode enabled automatically":"تم تفعيل التباين العالي تلقائيًا","High contrast on (manual)":"تم تفعيل التباين العالي يدويًا","High contrast off (manual)":"تم إيقاف التباين العالي يدويًا",
+"High contrast mode turned on to make reading easier. You can turn it off with the Contrast button.":"تم تفعيل التباين العالي لتسهيل القراءة. يمكنكِ إيقافه من زر التباين.","This screen has been simplified to help you finish.":"تم تبسيط الشاشة لتسهيل إكمال المهمة.","We noticed you may need help. This screen has been simplified.":"تم تبسيط الشاشة بعد فترة دون تفاعل.","Local mode — Firebase not configured":"الوضع المحلي: Firebase غير مهيأ","Local mode — enter Firebase configuration in index.html":"الوضع المحلي: لم يتم إعداد Firebase","Connecting to Firebase…":"جارٍ الاتصال بـ Firebase…","Syncing to Firestore…":"جارٍ الحفظ في Firestore…","Firestore connected — saved":"تم الاتصال بـ Firestore وحفظ البيانات","Cloud save failed — local copy retained":"تعذر الحفظ السحابي؛ تم الاحتفاظ بنسخة محلية","Firebase connection failed — check configuration, auth and rules":"تعذر الاتصال بـ Firebase؛ تحققي من الإعدادات","Local storage unavailable":"التخزين المحلي غير متاح"
+};
+Object.assign(ar,{
+"UX test monitoring":"متابعة اختبار قابلية الاستخدام","Enable test tracking":"تفعيل تسجيل الاختبار","Stop test tracking":"إيقاف تسجيل الاختبار",
+"Test tracking is on":"تسجيل الاختبار مفعّل","Test tracking is off":"تسجيل الاختبار غير مفعّل",
+"Optional: allow recording of task starts, completions, navigation exits and elapsed time for this anonymous test browser. No names, addresses or payment details are collected for analytics.":"اختياري: اسمحي بتسجيل بدء المهام وإنهائها والخروج منها والوقت المستغرق لهذا المتصفح التجريبي المجهول. لا تُجمع أسماء أو عناوين أو بيانات دفع للتحليل.",
+"Open monitoring dashboard":"فتح لوحة متابعة الاختبار","Give test feedback":"إرسال تقييم الاختبار",
+"Test feedback":"تقييم الاختبار","Your overall experience":"تجربتكِ العامة","Positive":"إيجابية","Neutral":"محايدة","Negative":"سلبية",
+"Your optional responses will be stored in this anonymous test record. No free-text responses or identifying details are requested.":"ستُحفظ إجاباتكِ الاختيارية في سجل الاختبار المجهول. لا تُطلب إجابات نصية أو بيانات تعريفية.",
+"Thank you. Feedback recorded.":"شكرًا لكِ، تم تسجيل تقييمكِ.","System Usability Scale (SUS)":"مقياس قابلية الاستخدام (SUS)",
+"Choose 1 (strongly disagree) to 5 (strongly agree) for every statement.":"اختاري من 1 (لا أوافق بشدة) إلى 5 (أوافق بشدة) لكل عبارة.",
+"Choose a response":"اختاري إجابة","Submit SUS questionnaire":"إرسال استبيان SUS",
+"Answer all ten statements before submitting.":"أجيبي على العبارات العشر قبل الإرسال.","Thank you. SUS recorded.":"شكرًا لكِ، تم تسجيل مقياس SUS.",
+"I think that I would like to use this system frequently.":"أعتقد أنني أرغب في استخدام هذا النظام باستمرار.",
+"I found the system unnecessarily complex.":"وجدت النظام معقدًا دون داعٍ.",
+"I thought the system was easy to use.":"أعتقد أن النظام سهل الاستخدام.",
+"I think that I would need the support of a technical person to use this system.":"أعتقد أنني بحاجة إلى دعم شخص تقني لاستخدام النظام.",
+"I found the various functions in this system were well integrated.":"وجدت وظائف النظام المختلفة متكاملة جيدًا.",
+"I thought there was too much inconsistency in this system.":"وجدت عدم اتساق كبير في النظام.",
+"I would imagine that most people would learn to use this system very quickly.":"أتوقع أن يتعلم معظم الأشخاص استخدام النظام بسرعة كبيرة.",
+"I found the system very cumbersome to use.":"وجدت أن استخدام النظام مرهق جدًا.",
+"I felt very confident using the system.":"شعرت بثقة كبيرة عند استخدام النظام.",
+"I needed to learn a lot of things before I could get going with this system.":"احتجت إلى تعلم أشياء كثيرة قبل البدء باستخدام النظام."
+});
+function translate(text){
+ if(lang!=="ar")return String(text);
+ const str=String(text), key=str.trim();
+ const numbered=key.match(/^(\d+)\. (.+)$/);if(numbered&&ar[numbered[2]])return numbered[1]+". "+ar[numbered[2]];
+ if(ar[key])return str.replace(key,ar[key]);
+ let m;
+ if(m=key.match(/^Showing (\d+) of (\d+) programs$/))return 'عرض '+m[1]+' من أصل '+m[2]+' برامج';
+ if(m=key.match(/^(\d+) programs? match(?:es)? your filters$/))return 'عدد البرامج المطابقة: '+m[1];
+ if(m=key.match(/^(\d+) (?:min|minutes)$/))return m[1]+' دقيقة';
+ if(m=key.match(/^(\d+) (?:yrs|years)$/))return m[1]+' سنوات';
+ if(m=key.match(/^SAR (\d+) per 45-minute online session$/))return m[1]+' ر.س لكل جلسة عن بُعد (45 دقيقة)';
+ if(m=key.match(/^SAR (\d+)$/))return m[1]+' ر.س';
+ if(m=key.match(/^(\d+(?:\.\d+)?) out of 5$/))return m[1]+' من 5';
+ if(m=key.match(/^(\d+) in this demo$/))return m[1]+' في النسخة التجريبية';
+ if(m=key.match(/^Workout complete: (.+)$/))return 'تم إكمال التمرين: '+translate(m[1]);
+ if(m=key.match(/^No (beginner|intermediate|advanced) workout fits (\d+) minutes\. Try allowing more time or browsing all workouts\.$/))return 'لا يوجد تمرين مناسب خلال '+m[2]+' دقيقة لهذا المستوى. زيدي الوقت أو تصفحي التمارين.';
+ if(m=key.match(/^Hesitations \(no action for (\d+) s\)$/))return 'التردد (عدم التفاعل لمدة '+m[1]+' ثانية)';
+ if(m=key.match(/^Dwell time exceeded \((\d+) s\) with no action$/))return 'عدم التفاعل لمدة '+m[1]+' ثانية';
+ if(m=key.match(/^Simplified (.+) (?:screen|after repeated errors)$/))return 'تم تبسيط شاشة '+translate(m[1]);
+ // Format known booking choices without changing canonical date values in storage.
+ for(let i=0;i<dateOptions.length;i++){
+   if(key===dateOptions[i]){const d=new Date();d.setDate(d.getDate()+i+1);return d.toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'short',day:'numeric',month:'short',year:'numeric'});}
+ }
+ if(m=key.match(/^(.+) at (\d+:\d+ [AP]M)$/))return translate(m[1])+'، الساعة '+translate(m[2]);
+ if(m=key.match(/^(\d+:\d+) ([AP]M)$/))return m[1]+' '+(m[2]==='AM'?'ص':'م');
+ if(key.includes(' · '))return key.split(' · ').map(translate).join(' · ');
+ if(key.includes(' — '))return key.split(' — ').map(translate).join(' — ');
+ return str;
+}
+function localize(root){
+ if(lang!=="ar")return;
+ // Preserve option values when translating text; values are canonical application keys.
+ for(const opt of root.querySelectorAll('option')){if(!opt.hasAttribute('value'))opt.value=opt.textContent;}
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+ while(node=walker.nextNode())node.nodeValue=translate(node.nodeValue);
+ for(const el of root.querySelectorAll('[aria-label],[placeholder]'))for(const attr of ['aria-label','placeholder'])if(el.hasAttribute(attr))el.setAttribute(attr,translate(el.getAttribute(attr)));
+}
+function esc(text){return String(text).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function btn(label,action,kind="primary",value=""){return '<button type="button" class="action '+kind+'" data-action="'+action+'" data-value="'+esc(value)+'">'+esc(label)+'</button>'}
+function card(title,sub,action,value){const tag=action?"button":"div";const attrs=action?' type="button" data-action="'+action+'" data-value="'+esc(value)+'"':"";return "<"+tag+' class="card"'+attrs+"><strong>"+esc(title)+"</strong><small>"+esc(sub)+"</small></"+tag+">"}
+function chips(items,action,selected){return '<div class="row">'+items.map((s,i)=>'<button type="button" class="chip" data-action="'+action+'" data-value="'+i+'" aria-pressed="'+(i===selected)+'">'+esc(s)+'</button>').join("")+"</div>"}
+function heading(s){return "<h2>"+esc(s)+"</h2>"}
+function note(text,kind=""){return '<p class="notice '+kind+'"'+(kind==="error"?' role="alert"':kind==="ok"?' role="status"':"")+">"+esc(text)+"</p>"}
+function demo(s){return '<p class="demo">'+esc(s)+"</p>"}
+function bookingSummary(){return specialists[state.specialist].name+" · "+dateOptions[state.date]+" at "+times[state.date][state.time]}
+function workoutList(list){return list.map(w=>card(w.name,w.minutes+" min · "+w.equipment+" · "+w.level,"workout",workouts.indexOf(w))).join("")}
+function suitable(){return workouts.filter(w=>w.level===state.fit&&w.minutes<=state.duration).sort((a,b)=>b.minutes-a.minutes)[0]}
+const DWELL=(Number(new URLSearchParams(location.search).get("dwell"))||20)*1000; // hesitation threshold (use ?dwell=5 to test quickly)
+const watched=new Set(["workouts","recommend","consult","booking","payment","store","cart"]);
+const adaptMsg={workouts:"After a period of inactivity, a shortened view is available.",recommend:"Here is a quick suggestion to get you started.",consult:"Showing the most experienced specialist first.",booking:"Use the quick pick to choose a date and time in one tap.",payment:"Showing your default payment method only.",store:"Filters are hidden so you can browse products directly.",cart:"Only the delivery address is needed. Use the sample address to continue."};
+let timer=0,lastActive=Date.now();
+function hl(h,on){return on?'<div class="highlight">'+h+"</div>":h}
+const config = {"apiKey": "AIzaSyCQxWBUIAhtr-02qnqoD-2rzS6_EfFqEJA", "authDomain": "fithome-49f49.firebaseapp.com", "projectId": "fithome-49f49", "storageBucket": "fithome-49f49.firebasestorage.app", "messagingSenderId": "177564357822", "appId": "1:177564357822:web:c1330526d50cc0c9c87aef"}; // Fill with Firebase web app configuration.
+const storageKey="fithome_v3_records";
+let records={bookings:[],orders:[],workouts:[],log:[],hc:false,hcManualOff:false}, cloud=null, syncStatus="Local mode — Firebase not configured", queue=Promise.resolve();
+try { const saved=JSON.parse(localStorage.getItem(storageKey)); if(saved) records={...records,...saved}; } catch(_){}
+function status(msg){syncStatus=msg;const el=document.getElementById("db-status");if(el)el.textContent=translate(msg);}
+function persistLocal(){try{localStorage.setItem(storageKey,JSON.stringify(records));}catch(_){status("Local storage unavailable");}}
+function saveEntry(){records.log=state.log;records.hc=state.hc;records.hcManualOff=state.hcManualOff;persistLocal();syncCloud();}
+function syncCloud(){if(!cloud)return;const snapshot=JSON.parse(JSON.stringify(records));queue=queue.catch(()=>{}).then(async()=>{status("Syncing to Firestore…");try{await cloud.write(snapshot);status("Firestore connected — saved");}catch(e){status("Cloud save failed — local copy retained");}});}
+function addRecord(kind,data){records[kind].unshift({id:crypto.randomUUID?.()||String(Date.now()),at:new Date().toISOString(),...data});records[kind]=records[kind].slice(0,100);saveEntry();}
+function applyRecords(){state.log=records.log;state.completed=records.workouts.length;state.finished=records.workouts[0]?.name||"";state.hc=!!records.hc;state.hcManualOff=!!records.hcManualOff;}
+async function connectCloud(){if(cloud){syncCloud();return;}if(!config.apiKey||!config.projectId){status("Local mode — enter Firebase configuration in index.html");return;}status("Connecting to Firebase…");try{const base="https://www.gstatic.com/firebasejs/13.4.0/";const [a,b,c]=await Promise.all([import(base+"firebase-app.js"),import(base+"firebase-auth.js"),import(base+"firebase-firestore.js")]);const app=a.initializeApp(config),auth=b.getAuth(app);await auth.authStateReady();const user=auth.currentUser||(await b.signInAnonymously(auth)).user;const db=c.getFirestore(app),ref=c.doc(db,"users",user.uid,"data","fithome");const remote=await c.getDoc(ref);if(remote.exists()){const data=remote.data();for(const k of ["bookings","orders","workouts"]){records[k]=[...new Map([...records[k],...(data[k]||[])].map(x=>[x.id,x])).values()].sort((a,b)=>b.at.localeCompare(a.at)).slice(0,100);}records.log=[...new Map([...records.log,...(data.log||[])].map(x=>[x.id||x.t+x.type+x.detail,x])).values()].sort((a,b)=>b.t.localeCompare(a.t)).slice(0,50);if(!localStorage.getItem(storageKey)){records.hc=!!data.hc;records.hcManualOff=!!data.hcManualOff;}}cloud={write:data=>c.setDoc(ref,{...data,updatedAt:c.serverTimestamp()})};applyRecords();persistLocal();render();syncCloud();}catch(e){console.error(e);status("Firebase connection failed — check configuration, auth and rules");}}
+function historyCards(kind){return records[kind].length?records[kind].map(x=>card(x.name,new Date(x.at).toLocaleDateString()+" · "+(x.summary||"Completed"))).join(""):note("No records yet.");}
+const trackingKey="fithome_ux_tracking_v1";
+let tracking=false;try{tracking=localStorage.getItem(trackingKey)==="yes";}catch(_){}
+let activeAttempt=null;
+let feedbackMessage="";
+let susAnswers=Array(10).fill(0);
+const taskFor={workouts:"workout",recommend:"workout",workout:"workout",session:"workout",consult:"booking",profile:"booking",booking:"booking",payment:"booking",store:"shopping",product:"shopping",cart:"shopping"};
+const susStatements=[
+"I think that I would like to use this system frequently.",
+"I found the system unnecessarily complex.",
+"I thought the system was easy to use.",
+"I think that I would need the support of a technical person to use this system.",
+"I found the various functions in this system were well integrated.",
+"I thought there was too much inconsistency in this system.",
+"I would imagine that most people would learn to use this system very quickly.",
+"I found the system very cumbersome to use.",
+"I felt very confident using the system.",
+"I needed to learn a lot of things before I could get going with this system."
+];
+function eventId(){return globalThis.crypto?.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2)}
+function uxEvent(type,detail,meta={},page=state.page){
+ state.log.unshift({id:eventId(),t:new Date().toISOString(),type,page,detail,...meta});
+ state.log=state.log.slice(0,50);
+}
+function startAttempt(task,page){
+ activeAttempt={id:eventId(),task,started:Date.now(),visited:new Set()};
+ uxEvent("ux_start","Task started",{attempt:activeAttempt.id,task},page);
+}
+function finishAttempt(outcome,page=state.page){
+ if(!activeAttempt)return;
+ const x=activeAttempt;activeAttempt=null;
+ uxEvent(outcome==="complete"?"ux_complete":"ux_exit",outcome==="complete"?"Task completed":"Explicit navigation away",{attempt:x.id,task:x.task,seconds:Math.max(0,Math.round((Date.now()-x.started)/1000))},page);
+}
+function trackTransition(next){
+ if(!tracking)return;
+ const task=taskFor[next];let changed=false;
+ if(activeAttempt&&activeAttempt.task!==task){finishAttempt("exit");changed=true;}
+ if(task){
+  if(!activeAttempt){startAttempt(task,next);changed=true;}
+  if(!activeAttempt.visited.has(next)){activeAttempt.visited.add(next);uxEvent("ux_visit","Screen visited",{attempt:activeAttempt.id,task},next);changed=true;}
+ }
+ if(changed)saveEntry();
+}
+function trackComplete(task){
+ if(tracking&&activeAttempt?.task===task){finishAttempt("complete");saveEntry();}
+}
+function toggleTracking(){
+ tracking=!tracking;activeAttempt=null;
+ try{localStorage.setItem(trackingKey,tracking?"yes":"no");}catch(_){}
+}
+function monitoringPanel(){
+ return '<section class="monitor-panel"><h2>UX test monitoring</h2><p>'+esc(tracking?"Test tracking is on":"Test tracking is off")+'</p><p>Optional: allow recording of task starts, completions, navigation exits and elapsed time for this anonymous test browser. No names, addresses or payment details are collected for analytics.</p>'+btn(tracking?"Stop test tracking":"Enable test tracking","testTracking","secondary")+'<a class="action primary monitor-link" href="dashboard.html" target="_blank" rel="noopener">Open monitoring dashboard</a>'+btn("Give test feedback","go","secondary","feedback")+'</section>';
+}
+function feedbackScreen(){
+ const answers=susStatements.map((statement,i)=>'<label class="sus-item">'+(i+1)+'. '+esc(statement)+'<select data-sus="'+i+'"><option value="0">Choose a response</option>'+[1,2,3,4,5].map(v=>'<option value="'+v+'"'+(susAnswers[i]===v?' selected':'')+'>'+v+'</option>').join("")+'</select></label>').join("");
+ return '<p class="muted">Your optional responses will be stored in this anonymous test record. No free-text responses or identifying details are requested.</p>'+(feedbackMessage?note(feedbackMessage,feedbackMessage.startsWith("Answer")?"error":"ok"):"")+heading("Your overall experience")+'<div class="split">'+btn("Positive","feedbackSentiment","secondary","positive")+btn("Neutral","feedbackSentiment","secondary","neutral")+btn("Negative","feedbackSentiment","secondary","negative")+'</div>'+heading("System Usability Scale (SUS)")+'<p class="feedback-scale">Choose 1 (strongly disagree) to 5 (strongly agree) for every statement.</p>'+answers+btn("Submit SUS questionnaire","submitSUS");
+}
+function logEvent(type,detail){state.log.unshift({id:eventId(),t:new Date().toISOString(),type,page:state.page,detail});state.log=state.log.slice(0,50);saveEntry()}
+function announce(msg){live.textContent="";setTimeout(()=>{live.textContent=translate(msg)},60)}
+function checkContrast(){if(!state.hc&&!state.hcManualOff&&(state.errors>=3||state.errors+state.frictions>=3)){state.hc=true;logEvent("adaptation","High-contrast mode enabled automatically");announce("High contrast mode turned on to make reading easier. You can turn it off with the Contrast button.")}}
+function recordError(msg){const p=state.page;state.errors++;state.pageErrors[p]=(state.pageErrors[p]||0)+1;logEvent("error",msg);if(state.pageErrors[p]>=2&&!state.simple[p]){state.simple[p]=true;logEvent("adaptation","Simplified "+names[p]+" after repeated errors");announce("This screen has been simplified to help you finish.")}checkContrast()}
+function armDwell(){clearTimeout(timer);lastActive=Date.now();if(watched.has(state.page)&&!state.simple[state.page])timer=setTimeout(onDwell,DWELL)}
+function onDwell(){const p=state.page;if(state.simple[p])return;state.frictions++;logEvent("hesitation","Dwell time exceeded ("+Math.round((Date.now()-lastActive)/1000)+" s) with no action");state.simple[p]=true;logEvent("adaptation","Simplified "+names[p]+" screen");checkContrast();const id=document.activeElement&&document.activeElement.id;render();if(id&&document.getElementById(id))document.getElementById(id).focus({preventScroll:true});announce("We noticed you may need help. This screen has been simplified.")}
+function adapt(){const p=state.page;return state.simple[p]?'<div class="adapt" role="group" aria-label="Adaptive help"><p><strong>We simplified this screen to help.</strong> '+esc(adaptMsg[p]||"")+"</p>"+btn("Show full view","restore","secondary")+"</div>":""}
+const pages = {
+ welcome:()=>'<div class="hero welcome"><h1>Home fitness, on your terms</h1><p>Work out at home, book a nutrition consultation, or shop for fitness essentials.</p></div>'+btn("Get Started","go","primary","home"),
+ home:()=>'<div class="hero"><h1>Welcome to FitHome</h1><p>What would you like to do today?</p></div>'+card("Follow a workout","Choose a home workout at your level.","go","workouts")+card("Book a nutrition consultation","Compare specialists and available times.","go","consult")+card("Fitness store","Shop weights, exercise mats and training clothes.","go","store")+card("Track your progress","See the workouts you complete in this demo.","go","progress"),
+ workouts:()=>{const ls=["All levels",...levels],cs=["All categories","Full body","Cardio","Strength"];const items=workouts.filter(w=>(state.level===ls[0]||w.level===state.level)&&(state.category===cs[0]||w.category===state.category));const visible=state.simple.workouts?items.slice(0,2):items;return '<div class="hero compact"><h2>Find a workout for today</h2><p class="muted">Get a suggestion based on your level and time.</p>'+btn("Find my workout","go","primary","recommend")+'</div>'+(state.simple.workouts?"":heading("Your fitness level")+chips(ls,"level",ls.indexOf(state.level))+heading("Category")+chips(cs,"category",cs.indexOf(state.category)))+heading("Available programs")+'<div class="results-bar"><p role="status">'+esc(state.simple.workouts?"Showing "+visible.length+" of "+items.length+" programs":items.length+(items.length===1?" program matches your filters":" programs match your filters"))+'</p>'+btn("Clear filters","resetWorkout","secondary")+'</div>'+(items.length?workoutList(visible):note("No programs match both filters. Try another category or level."));},
+ recommend:()=>{const w=suitable();return (state.simple.recommend?card("Not sure? Start here",workouts[0].name+" · "+workouts[0].minutes+" min · "+workouts[0].level,"workout",0):"")+'<p class="muted">Choose your level and how much time you have.</p><label>Fitness level<select id="fit">'+levels.map(l=>'<option'+(l===state.fit?' selected':'')+'>'+l+'</option>').join("")+'</select></label><label>Time available<select id="duration">'+[15,20,30,40].map(t=>'<option value="'+t+'"'+(t===state.duration?' selected':'')+'>'+t+' minutes</option>').join("")+'</select></label><div class="stack" aria-live="polite">'+heading("Your suggestion")+(w?card(w.name,w.minutes+" min · "+w.equipment,"workout",workouts.indexOf(w)):'<p class="notice">No '+state.fit.toLowerCase()+' workout fits '+state.duration+' minutes. Try allowing more time or browsing all workouts.</p>'+btn("Browse workouts","go","secondary","workouts"))+'</div>';},
+ workout:()=>{const w=workouts[state.workout];return '<div class="hero"><h1>'+w.name+'</h1><p>'+w.level+' · '+w.category+'</p></div>'+card("Duration",w.minutes+" minutes")+card("Equipment",w.equipment)+card("First exercise",w.exercise)+btn("Start Workout","go","primary","session");},
+ session:()=>{const w=workouts[state.workout];return '<div class="hero"><p class="steps">First exercise</p><h1>'+w.exercise+'</h1></div>'+card("How to do it",w.cue)+card("Repetitions",w.reps)+btn("Complete sample workout","complete")+btn("Exit workout","go","secondary","workout");},
+ progress:()=> (state.finished?note("Workout complete: "+state.finished,"ok"):"")+card("Workouts completed",state.completed+" in this demo")+btn("Browse workouts","go","primary","workouts")+btn("View friction log","go","secondary","log")+monitoringPanel()+heading("Workout history")+historyCards("workouts")+heading("Booking history")+historyCards("bookings")+heading("Order history")+historyCards("orders")+heading("Database status")+'<p id="db-status" role="status" class="notice">'+esc(syncStatus)+'</p>'+btn("Sync database","sync","secondary"),
+ consult:()=>'<p class="muted">Compare price, experience and reviews before booking.</p>'+specialists.map((s,i)=>(state.simple.consult&&i>0)?"":card(s.name,s.focus+" · "+s.years+" yrs · ★ "+s.rating+" · SAR "+s.price,"profile",i)).join(""),
+ profile:()=>{const s=specialists[state.specialist];return '<div class="hero"><h1>'+s.name+'</h1><p>'+s.focus+'</p></div>'+card("Experience and qualifications",s.years+" years · "+s.bio)+card("Session price","SAR "+s.price+" per 45-minute online session")+card("Rating",s.rating+" out of 5")+btn("Check Available Appointments","beginBooking");},
+ booking:()=>'<p class="steps">Step 1 of 2 · Appointment</p>'+(state.simple.booking?card("Quick pick",dateOptions[0]+" at "+times[0][0],"quickPick",0):"")+heading("Select a date")+hl(chips(dateOptions,"date",state.date),state.bookingError&&state.date<0)+heading("Select a time")+(state.date<0?'<p class="muted">Choose a date to see available times.</p>':hl(chips(times[state.date],"time",state.time),state.bookingError&&state.time<0))+(state.bookingError?note(state.date<0?"Select a date and time to continue.":"Select an available time to continue.","error"):"")+demo("Demo booking · No personal details needed.")+btn("Continue to Payment","bookingNext"),
+ payment:()=>'<p class="steps">Step 2 of 2 · Review and pay</p>'+card("Appointment",bookingSummary())+card("Total","SAR "+specialists[state.specialist].price)+heading("Payment method")+(state.simple.payment?card("Payment method",state.payment)+btn("More payment methods","restore","secondary"):chips(methods,"payment",methods.indexOf(state.payment)))+demo("Simulated payment · No card details or charges.")+btn("Confirm demo payment","go","primary","booked"),
+ booked:()=>'<div class="mark" aria-hidden="true">✓</div>'+note("Booking confirmed","ok")+card("Your appointment",bookingSummary())+card("Payment","SAR "+specialists[state.specialist].price+" · "+state.payment+" · Demo")+btn("Back to Home","go","primary","home")+btn("Book another consultation","go","secondary","consult"),
+ store:()=>{const cs=["All","Weights","Mats","Clothes"];return (state.simple.store?"":chips(cs,"storeFilter",cs.indexOf(state.store)))+heading("Fitness products")+products.map((p,i)=>state.simple.store||state.store==="All"||p.category===state.store?card(p.name,"SAR "+p.price+" · "+p.category,"product",i):"").join("");},
+ product:()=>{const p=products[state.product];return '<div class="hero warm"><h1>'+p.name+'</h1><p>'+p.category+'</p></div>'+card("Price","SAR "+p.price)+card("Product information",p.desc)+btn("Add to Cart","add");},
+ cart:()=>{const p=products[state.product];return '<div class="demo-intro"><strong>Demo checkout</strong><p>No real payment or delivery. Use example details only.</p></div>'+card("Added to cart",p.name+" · Qty 1 · SAR "+p.price)+btn("Use a sample address","sample","primary")+'<label'+((state.checkoutError||state.simple.cart)?' class="highlight"':'')+'>Or enter a fictional address<input id="address" value="'+esc(state.address)+'" placeholder="Example only: city, district, street" autocomplete="off" '+(state.checkoutError?'aria-invalid="true" aria-describedby="address-error"':"")+'></label>'+(state.checkoutError?'<div id="address-error">'+note("Enter a fictional address or use the sample address to continue.","error")+'</div>':"")+(state.simple.cart?"":heading("Demo payment method")+chips(methods,"payment",methods.indexOf(state.payment)))+card("Total","SAR "+p.price+" · Free delivery")+btn("Place Demo Order","order");},
+ ordered:()=>{const p=products[state.product];return '<div class="mark" aria-hidden="true">✓</div>'+note("Demo order placed","ok")+card("Order summary",p.name+" · Qty 1 · SAR "+p.price)+btn("Back to Home","go","primary","home")+btn("Continue shopping","go","secondary","store");},
+ feedback:()=>feedbackScreen(),
+ log:()=>card("Input errors (this session)",String(state.errors))+card("Hesitations (no action for "+DWELL/1000+" s)",String(state.frictions))+card("High-contrast mode",state.hc?"On":"Off")+heading("Friction log")+(state.log.some(e=>!e.type.startsWith("ux_"))?state.log.filter(e=>!e.type.startsWith("ux_")).map(e=>card(e.type[0].toUpperCase()+e.type.slice(1)+" · "+names[e.page],new Date(e.t).toLocaleTimeString()+" — "+e.detail)).join(""):note("No friction events yet. Try leaving a screen idle or submitting an empty form."))+btn("Clear log","clearLog","secondary")
+};
+function render(focus){
+ const p=state.page, back=parent[p];
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";nav.setAttribute("aria-label",translate("Main navigation"));
+ topBar.innerHTML=(back?'<button class="back" data-action="back" aria-label="Back"><span aria-hidden="true">‹</span></button>':"")+'<h1'+(p==="welcome"||p==="home"?' class="brand"':"")+'>'+names[p]+'</h1><div class="header-actions"><button type="button" class="lang-toggle" data-action="language" aria-label="'+(lang==="ar"?"Switch to English":"التبديل إلى العربية")+'" lang="'+(lang==="ar"?"en":"ar")+'">'+(lang==="ar"?"EN":"عربي")+'</button><button type="button" class="toggle" data-action="toggleHC" aria-pressed="'+state.hc+'"><span aria-hidden="true">◐</span> Contrast</button></div>';
+ document.body.classList.toggle("hc",state.hc);
+ screens.innerHTML=adapt()+pages[p]();
+ nav.hidden=!navPages.has(p);
+ if(!nav.hidden) nav.innerHTML=navItems.map(([route,label])=>'<button type="button" data-action="go" data-value="'+route+'" '+((sectionFor[p]||p)===route?'aria-current="page"':"")+'><svg viewBox="0 0 18 18" aria-hidden="true"><path d="'+paths[route]+'"/></svg>'+label+"</button>").join("");
+ localize(topBar);localize(screens);localize(nav);
+ if(focus==="page"){window.scrollTo(0,0);screens.focus({preventScroll:true});}
+ if(focus==="address")document.getElementById("address").focus();
+ armDwell();
+}
+function go(page){if(page!==state.page){trackTransition(page);state.simple[page]=false;state.pageErrors[page]=0}state.page=page;render("page")}
+function update(el){const action=el.dataset.action,val=el.dataset.value,index=Number(val);
+ switch(action){
+ case "go":if(val==="booked"){trackComplete("booking");addRecord("bookings",{name:specialists[state.specialist].name,summary:bookingSummary()+" · SAR "+specialists[state.specialist].price});}go(val);return;
+ case "language":lang=lang==="en"?"ar":"en";try{localStorage.setItem(l10nKey,lang)}catch(_){}render();topBar.querySelector(".lang-toggle").focus({preventScroll:true});return;
+ case "toggleHC":state.hc=!state.hc;state.hcManualOff=!state.hc;logEvent("adaptation","High contrast "+(state.hc?"on":"off")+" (manual)");break;
+ case "restore":state.simple[state.page]=false;state.pageErrors[state.page]=0;logEvent("adaptation","User restored the full view");break;
+ case "quickPick":state.date=0;state.time=0;state.bookingError=false;logEvent("adaptation","Quick pick used");break;
+ case "sync":connectCloud();return;
+ case "testTracking":toggleTracking();break;
+ case "feedbackSentiment":if(["positive","neutral","negative"].includes(val)){uxEvent("ux_feedback","Voluntary sentiment response",{sentiment:val});feedbackMessage="Thank you. Feedback recorded.";saveEntry();}break;
+ case "submitSUS":if(susAnswers.every(v=>Number.isInteger(v)&&v>=1&&v<=5)){const score=susAnswers.reduce((a,v,i)=>a+(i%2===0?v-1:5-v),0)*2.5;uxEvent("ux_sus","Voluntary SUS response",{score});feedbackMessage="Thank you. SUS recorded.";susAnswers=Array(10).fill(0);saveEntry();}else feedbackMessage="Answer all ten statements before submitting.";break;
+ case "clearLog":state.log=state.log.filter(e=>e.type.startsWith("ux_"));state.errors=0;state.frictions=0;state.pageErrors={};saveEntry();break;
+ case "back":{const dest=parent[state.page];go(typeof dest==="function"?dest():dest);return;}
+ case "resetWorkout":state.level="All levels";state.category="All categories";state.simple.workouts=false;break;
+ case "level":state.level=["All levels",...levels][index];break;
+ case "category":state.category=["All categories","Full body","Cardio","Strength"][index];break;
+ case "workout":state.workout=index;state.from=state.page;go("workout");return;
+ case "complete":trackComplete("workout");addRecord("workouts",{name:workouts[state.workout].name,summary:"Sample workout completed"});state.completed=records.workouts.length;state.finished=workouts[state.workout].name;go("progress");return;
+ case "profile":state.specialist=index;go("profile");return;
+ case "beginBooking":state.date=-1;state.time=-1;state.bookingError=false;state.payment=methods[0];go("booking");return;
+ case "date":state.date=index;state.time=-1;state.bookingError=false;break;
+ case "time":state.time=index;state.bookingError=false;break;
+ case "bookingNext":if(state.date>=0&&state.time>=0){go("payment");return;}state.bookingError=true;recordError(state.date<0?"No date selected":"No time selected");break;
+ case "payment":state.payment=methods[index];break;
+ case "storeFilter":state.store=["All","Weights","Mats","Clothes"][index];break;
+ case "product":state.product=index;go("product");return;
+ case "add":state.checkoutError=false;state.payment=methods[0];go("cart");return;
+ case "sample":state.address="Jeddah, Al Safa, Example Street";state.checkoutError=false;break;
+ case "order":if(state.address.trim().length>=5){trackComplete("shopping");addRecord("orders",{name:products[state.product].name,summary:"Qty 1 · SAR "+products[state.product].price});go("ordered");return;}state.checkoutError=true;recordError("Delivery address missing or too short");render("address");return;
+ }
+ render();
+ if(action==="toggleHC"){topBar.querySelector(".toggle").focus({preventScroll:true});return;}
+ const again=[...screens.querySelectorAll("button[data-action]")].find(b=>b.dataset.action===action&&b.dataset.value===val);
+ if(again)again.focus({preventScroll:true});
+}
+document.addEventListener("click",e=>{const control=e.target.closest("button[data-action]");if(control)update(control);});
+screens.addEventListener("change",e=>{if(e.target.dataset.sus!==undefined){susAnswers[Number(e.target.dataset.sus)]=Number(e.target.value);return;}if(e.target.id==="fit")state.fit=e.target.value;else if(e.target.id==="duration")state.duration=Number(e.target.value);else return;const id=e.target.id;render();document.getElementById(id).focus({preventScroll:true});});
+screens.addEventListener("input",e=>{if(e.target.id==="address")state.address=e.target.value;});
+applyRecords();
+["pointerdown","keydown","input","change"].forEach(ev=>document.addEventListener(ev,armDwell,true));
+render();
+connectCloud();
+</script>
+</body>
+</html>

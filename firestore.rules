@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+ match /databases/{database}/documents {
+  match /users/{uid}/data/fithome {
+   allow read: if request.auth != null && request.auth.uid == uid;
+   allow create, update: if request.auth != null && request.auth.uid == uid
+     && request.resource.data.keys().hasOnly(['bookings','orders','workouts','log','hc','hcManualOff','updatedAt'])
+     && request.resource.data.bookings is list && request.resource.data.bookings.size() <= 100
+     && request.resource.data.orders is list && request.resource.data.orders.size() <= 100
+     && request.resource.data.workouts is list && request.resource.data.workouts.size() <= 100
+     && request.resource.data.log is list && request.resource.data.log.size() <= 50
+     && request.resource.data.hc is bool && request.resource.data.hcManualOff is bool;
+  }
+ }
+}
